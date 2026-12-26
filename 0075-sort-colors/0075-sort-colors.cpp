@@ -2,15 +2,27 @@ class Solution {
 public:
     void sortColors(vector<int>& nums) {
         int n = nums.size();
-        int low = 0, mid = 0, high = n-1;
-        while(mid<=high){
-            if(nums[mid]==0){
-                swap(nums[low++], nums[mid++]);
+        int one=0, zero=0, two=0;
+        for(int i=0; i<n; i++){
+            if(nums[i] == 0) zero++;
+            if(nums[i]==1) one++;
+            if(nums[i] == 2) two++;
+        }
+
+        int i = 0;
+        while(i<n){
+            while(zero--){
+                nums[i] = 0;
+                i++;
             }
-            else if(nums[mid]==2){
-                swap(nums[mid], nums[high--]);
+            while(one--){
+                nums[i] = 1;
+                i++;
             }
-            else mid++;
+            while(two--){
+                nums[i] = 2;
+                i++;
+            }
         }
     }
 };
