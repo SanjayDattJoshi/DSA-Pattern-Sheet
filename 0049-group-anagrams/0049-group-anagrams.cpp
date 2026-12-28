@@ -5,14 +5,14 @@ public:
         vector<vector<string>> res;
 
         unordered_map<string, vector<string>> mpp;
-        for(auto &s: strs){
-            string key = s;
-            sort(key.begin(), key.end());
-            mpp[key].push_back(s);
+        for(int i=0; i<n; i++){
+            string s = strs[i];
+            sort(s.begin(), s.end());
+            mpp[s].push_back(strs[i]);
         }
 
-        for(auto &entry: mpp){
-            res.push_back(entry.second);
+        for(auto it:mpp){
+            res.push_back(it.second);
         }
         return res;
     }
