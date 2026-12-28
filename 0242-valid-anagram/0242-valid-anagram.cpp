@@ -2,15 +2,17 @@ class Solution {
 public:
     bool isAnagram(string s, string t) {
         int n = s.length(), m = t.length();
-        vector<int> freq(128,0);
-        for(int i=0; i<n; i++){
-            freq[s[i]]++;
-        }
-        for(int i=0; i<m; i++){
-            freq[t[i]]--;
-        }
-        for(int i=0; i<128; i++){
-            if(freq[i] != 0) return false;
+        if(m != n) return false;
+
+        unordered_map<char,int> mpp;
+
+        for(int i=0; i<m; i++) mpp[t[i]]++;
+
+        for(int i=0; i<n; i++) {
+            if(mpp.find(s[i]) != mpp.end() && mpp[s[i]]>0){
+                mpp[s[i]]--;
+            }
+            else return false;
         }
         return true;
     }
