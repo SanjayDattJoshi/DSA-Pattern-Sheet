@@ -1,25 +1,22 @@
 class NumArray {
-    vector<int> prefixSum;
-    int n;
-    void preSum(vector<int> &nums){
-        prefixSum[0] = nums[0];
-        for(int i=1; i<n; i++){
-            prefixSum[i] = prefixSum[i-1]+nums[i];
+public:
+    vector<int> nums, prefixArr;
+    NumArray(vector<int>& nums) {
+        this->nums = nums;
+        prefixSum(nums);
+    }
+    void prefixSum(vector<int> nums){
+        int curSum = 0;
+        prefixArr.push_back(0);
+
+        for(int i=1; i<nums.size(); i++){
+            curSum += nums[i-1];
+            prefixArr.push_back(curSum);
         }
     }
-    int preResult(int left, int right){
-        if(left == 0) return prefixSum[right];
-        return prefixSum[right] - prefixSum[left-1];
-    }
-public:
-    NumArray(vector<int>& nums) {
-        n = nums.size();
-        prefixSum.resize(n);
-        preSum(nums);
-    }
-    
+
     int sumRange(int left, int right) {
-        return preResult(left, right);
+        return nums[right] - prefixArr[left] + prefixArr[right];
     }
 };
 
